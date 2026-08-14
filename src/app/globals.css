@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-paper text-charcoal font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .ledger-rule {
+    @apply border-b border-ink/10;
+  }
+
+  .ledger-heading {
+    @apply font-display text-ink tracking-tight;
+  }
+
+  .ledger-mono {
+    @apply font-mono tabular-nums;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-ink text-paper font-sans text-sm font-medium
+      hover:bg-ink/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 border border-ink/20 text-ink font-sans text-sm font-medium
+      hover:border-ink/40 hover:bg-ink/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center min-h-10 px-3 py-2 text-ink/70 font-sans text-sm
+      hover:text-ink hover:bg-ink/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2.5 bg-paper border border-ink/15 text-charcoal font-sans text-sm
+      placeholder:text-ink/30 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/30;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-ink/80 mb-1.5;
+  }
+
+  .error-text {
+    @apply text-sm text-rose mt-1;
+  }
+
+  .status-tag {
+    @apply inline-block px-2 py-0.5 text-xs font-sans uppercase tracking-wide;
+  }
+
+  .status-quoted {
+    @apply status-tag bg-ink/5 text-ink/80;
+  }
+
+  .status-booked {
+    @apply status-tag bg-gold/15 text-gold;
+  }
+
+  .status-paid {
+    @apply status-tag bg-sage/20 text-sage;
+  }
+
+  .status-overdue {
+    @apply status-tag bg-rose/30 text-ink;
+  }
+
+  .status-due-soon {
+    @apply status-tag bg-rose/20 text-ink;
+  }
+
+  .ledger-progress {
+    @apply h-px bg-ink/10 relative overflow-hidden;
+  }
+
+  .ledger-progress-fill {
+    @apply absolute inset-y-0 left-0 bg-gold/60 transition-all duration-500;
+  }
+}
